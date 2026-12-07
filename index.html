@@ -300,6 +300,7 @@
       max-width: 440px;
       background: #fff;
       height: 100%;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
       box-shadow: -8px 0 28px rgba(0,0,0,0.2);
@@ -425,6 +426,39 @@
       gap: 8px;
       margin-top: 12px;
     }
+    .payment-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid #d5c7b6;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .payment-note {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+    .payment-detail {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .copy-rek-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--primary);
+      background: var(--surface-soft);
+      color: var(--primary);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .copy-rek-btn:hover { background: #e5d8c8; }
     .btn-secondary {
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -493,6 +527,64 @@
       border-radius: 8px;
       cursor: pointer;
     }
+    @media (max-width: 640px) {
+      header { padding: 18px 14px 16px; }
+      header h1 { font-size: 18px; }
+      header p { font-size: 12px; }
+      .container { padding: 12px 10px 86px; }
+      .controls {
+        position: static;
+        padding: 12px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+      }
+      .search-input {
+        flex: 1 1 100%;
+        font-size: 15px;
+        padding: 10px 12px;
+      }
+      .sort-select { flex: 1; font-size: 13px; padding: 9px 10px; }
+      .cart-top-btn { display: none; }
+      .cats {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .cats::-webkit-scrollbar { display: none; }
+      .cat-btn { flex-shrink: 0; font-size: 12px; padding: 6px 11px; }
+      .stats-bar { font-size: 12px; margin-bottom: 10px; }
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .thumb-wrap { height: 150px; }
+      .card-body { padding: 9px 10px 10px; gap: 5px; }
+      .cat-tag { font-size: 10px; }
+      .title-ar { font-size: 14px; line-height: 1.4; }
+      .price-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 6px;
+      }
+      .price-val { font-size: 14px; }
+      .add-btn { width: 100%; padding: 8px 10px; font-size: 12px; }
+      .qty-ctrl { width: 100%; justify-content: space-between; padding: 3px 6px; }
+      .floating-cart {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        justify-content: center;
+        padding: 12px 16px;
+        font-size: 14px;
+      }
+      .drawer { max-width: 100%; }
+      .drawer-foot { padding: 12px 14px 14px; }
+      .sum-line, .jastip-row { font-size: 13px; }
+      .sum-total { font-size: 15px; }
+    }
   </style>
 </head>
 <body>
@@ -556,6 +648,17 @@
         <div class="sum-total">
           <span>Total Akhir</span>
           <span id="cartGrandTotal">Rp 0</span>
+        </div>
+        <div class="payment-box">
+          <div class="payment-note">⚠️ Pembayaran hanya melalui rekening berikut:</div>
+          <div class="payment-detail">
+            <div>
+              <div>💳 Bank: <strong>BCA</strong></div>
+              <div>👤 Atas Nama: <strong>An Umar</strong></div>
+              <div>🔢 No. Rekening: <strong id="rekNum">3820437402</strong></div>
+            </div>
+            <button id="copyRekBtn" class="copy-rek-btn" onclick="copyRekening()">Salin No. Rek</button>
+          </div>
         </div>
         <div class="drawer-actions">
           <button class="btn-secondary" onclick="clearCart()">Kosongkan</button>
@@ -725,6 +828,15 @@
       `).join('');
     }
 
+    function copyRekening() {
+      navigator.clipboard.writeText('3820437402').then(() => {
+        const btn = document.getElementById('copyRekBtn');
+        const old = btn.textContent;
+        btn.textContent = '✅ Tersalin!';
+        setTimeout(() => { btn.textContent = old; }, 1800);
+      });
+    }
+
     function copyOrderSummary() {
       const { items, subtotal, ppn, jastip, grandTotal } = getCartStats();
       if (items.length === 0) return;
@@ -738,6 +850,11 @@
         `PPN (11%): ${fmtRp(ppn)}`,
         ...(useJastip ? [`Biaya Jastip (15% sebelum PPN): ${fmtRp(jastip)}`] : []),
         `*Total Akhir: ${fmtRp(grandTotal)}*`,
+        '',
+        '💳 *Pembayaran hanya via rekening:*',
+        'Bank: BCA',
+        'Atas Nama: An Umar',
+        'No. Rekening: 3820437402',
       ];
 
       navigator.clipboard.writeText(lines.join('\n')).then(() => {
