@@ -527,6 +527,272 @@
       border-radius: 8px;
       cursor: pointer;
     }
+    /* Header Jump Link */
+    .header-actions {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.25);
+      transition: background 0.15s ease;
+    }
+    .header-pill:hover {
+      background: rgba(255,255,255,0.24);
+    }
+    /* Testimoni Section */
+    .testi-section {
+      margin-top: 38px;
+      padding-top: 28px;
+      border-top: 2px dashed var(--border);
+    }
+    .testi-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .testi-header h2 {
+      margin: 0 0 4px;
+      font-size: clamp(18px, 2.5vw, 22px);
+      color: var(--primary);
+    }
+    .testi-header p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .testi-summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .testi-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 380px) 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .testi-form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(74,53,37,0.05);
+    }
+    .testi-form-card h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: var(--primary);
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fdfbf8;
+      color: var(--text);
+      outline: none;
+    }
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(74,53,37,0.12);
+    }
+    textarea.form-control {
+      resize: vertical;
+      min-height: 96px;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .star-picker {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .star-btn {
+      background: transparent;
+      border: none;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      color: #d5c7b6;
+      padding: 2px;
+      transition: transform 0.1s ease, color 0.1s ease;
+    }
+    .star-btn.active {
+      color: #e09f1f;
+    }
+    .star-btn:hover {
+      transform: scale(1.12);
+    }
+    .char-counter {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+      margin-top: 4px;
+    }
+    .testi-submit-btn {
+      width: 100%;
+      padding: 11px 16px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .testi-submit-btn:hover {
+      background: var(--primary-hover);
+    }
+    .testi-feedback {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+    }
+    .testi-feedback.success {
+      display: block;
+      background: #e8f5e9;
+      color: #1b5e20;
+      border: 1px solid #c8e6c9;
+    }
+    .testi-feedback.error {
+      display: block;
+      background: #ffebee;
+      color: #b71c1c;
+      border: 1px solid #ffcdd2;
+    }
+    .testi-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .testi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(74,53,37,0.04);
+    }
+    .testi-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .testi-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .testi-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .testi-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .testi-stars {
+      color: #e09f1f;
+      font-size: 14px;
+      letter-spacing: 1px;
+      flex-shrink: 0;
+    }
+    .testi-book-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .testi-msg {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .testi-card-foot {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: auto;
+    }
+    .testi-del-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .testi-del-btn:hover {
+      color: var(--danger);
+      background: #ffebee;
+    }
     @media (max-width: 640px) {
       header { padding: 18px 14px 16px; }
       header h1 { font-size: 18px; }
@@ -584,6 +850,15 @@
       .drawer-foot { padding: 12px 14px 14px; }
       .sum-line, .jastip-row { font-size: 13px; }
       .sum-total { font-size: 15px; }
+      .testi-layout {
+        grid-template-columns: 1fr;
+      }
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .testi-list {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -591,6 +866,9 @@
   <header>
     <h1>📚 Katalog Kitab Syaikh Muhammad bin Shalih Al-Utsaimin</h1>
     <p>مؤسسة الشيخ محمد بن صالح العثيمين الخيرية — Cari Gambar, Harga &amp; Estimasi Belanja (+ PPN 11%)</p>
+    <div class="header-actions">
+      <a href="#testimoni" class="header-pill">💬 Tulis &amp; Lihat Testimoni (<span id="headerTestiCount">0</span>)</a>
+    </div>
   </header>
 
   <main class="container">
@@ -615,6 +893,56 @@
     </div>
 
     <section id="bookGrid" class="grid"></section>
+
+    <!-- Bagian Testimoni -->
+    <section id="testimoni" class="testi-section">
+      <div class="testi-header">
+        <div>
+          <h2>💬 Testimoni Pembaca &amp; Pembeli</h2>
+          <p>Bagikan pengalaman Anda memesan atau membaca kitab dari katalog ini.</p>
+        </div>
+        <div id="testiSummary" class="testi-summary">Belum ada testimoni</div>
+      </div>
+
+      <div class="testi-layout">
+        <form id="testiForm" class="testi-form-card" onsubmit="submitTestimonial(event)">
+          <h3>✍️ Tulis Testimoni</h3>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="testiName">Nama *</label>
+              <input id="testiName" class="form-control" type="text" maxlength="60" placeholder="Contoh: Ahmad" required />
+            </div>
+            <div class="form-group">
+              <label for="testiCity">Kota (opsional)</label>
+              <input id="testiCity" class="form-control" type="text" maxlength="40" placeholder="Contoh: Jakarta" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="testiBook">Kitab yang Dibeli/Dibaca (opsional)</label>
+            <input id="testiBook" class="form-control" type="text" maxlength="100" placeholder="Contoh: Syarh Tsalatsatil Ushul" />
+          </div>
+          <div class="form-group">
+            <label>Rating</label>
+            <div id="starPicker" class="star-picker" role="radiogroup" aria-label="Pilih rating bintang">
+              <button type="button" class="star-btn active" data-val="1" onclick="setTestiRating(1)" aria-label="1 bintang">★</button>
+              <button type="button" class="star-btn active" data-val="2" onclick="setTestiRating(2)" aria-label="2 bintang">★</button>
+              <button type="button" class="star-btn active" data-val="3" onclick="setTestiRating(3)" aria-label="3 bintang">★</button>
+              <button type="button" class="star-btn active" data-val="4" onclick="setTestiRating(4)" aria-label="4 bintang">★</button>
+              <button type="button" class="star-btn active" data-val="5" onclick="setTestiRating(5)" aria-label="5 bintang">★</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="testiMessage">Testimoni *</label>
+            <textarea id="testiMessage" class="form-control" maxlength="500" placeholder="Ketik testimoni Anda di sini..." required oninput="updateTestiCharCount()"></textarea>
+            <div id="testiCharCount" class="char-counter">0 / 500</div>
+          </div>
+          <button type="submit" class="testi-submit-btn">Kirim Testimoni</button>
+          <div id="testiFeedback" class="testi-feedback"></div>
+        </form>
+
+        <div id="testiList" class="testi-list"></div>
+      </div>
+    </section>
   </main>
 
   <button class="floating-cart" onclick="openCart()">
@@ -978,9 +1306,155 @@
     searchInput.addEventListener('input', render);
     sortSelect.addEventListener('change', render);
 
+    // --- Fitur Testimoni ---
+    const TESTI_KEY = 'kitab_utsaimin_testimonials_v1';
+    let testiRating = 5;
+    let testimonials = loadTestimonials();
+
+    function loadTestimonials() {
+      try {
+        const raw = localStorage.getItem(TESTI_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveTestimonials() {
+      try {
+        localStorage.setItem(TESTI_KEY, JSON.stringify(testimonials));
+      } catch {}
+    }
+
+    function setTestiRating(val) {
+      testiRating = val;
+      document.querySelectorAll('#starPicker .star-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.val) <= val);
+      });
+    }
+
+    function updateTestiCharCount() {
+      const len = document.getElementById('testiMessage').value.length;
+      document.getElementById('testiCharCount').textContent = `${len} / 500`;
+    }
+
+    function showTestiFeedback(msg, type) {
+      const el = document.getElementById('testiFeedback');
+      el.textContent = msg;
+      el.className = `testi-feedback ${type}`;
+      if (type === 'success') {
+        setTimeout(() => {
+          el.className = 'testi-feedback';
+          el.textContent = '';
+        }, 3500);
+      }
+    }
+
+    function submitTestimonial(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById('testiName');
+      const cityEl = document.getElementById('testiCity');
+      const bookEl = document.getElementById('testiBook');
+      const msgEl = document.getElementById('testiMessage');
+
+      const name = nameEl.value.trim();
+      const city = cityEl.value.trim();
+      const book = bookEl.value.trim();
+      const message = msgEl.value.trim();
+
+      if (!name || !message) {
+        showTestiFeedback('Nama dan isi testimoni wajib diisi.', 'error');
+        return;
+      }
+
+      const item = {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        name,
+        city,
+        book,
+        rating: testiRating,
+        message,
+        createdAt: new Date().toISOString()
+      };
+
+      testimonials.unshift(item);
+      saveTestimonials();
+      renderTestimonials();
+
+      nameEl.value = '';
+      cityEl.value = '';
+      bookEl.value = '';
+      msgEl.value = '';
+      setTestiRating(5);
+      updateTestiCharCount();
+      showTestiFeedback('Terima kasih! Testimoni Anda berhasil ditambahkan.', 'success');
+    }
+
+    function deleteTestimonial(id) {
+      testimonials = testimonials.filter(t => t.id !== id);
+      saveTestimonials();
+      renderTestimonials();
+    }
+
+    function fmtTestiDate(iso) {
+      try {
+        return new Date(iso).toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        });
+      } catch {
+        return '';
+      }
+    }
+
+    function renderTestimonials() {
+      const listEl = document.getElementById('testiList');
+      const summaryEl = document.getElementById('testiSummary');
+      const headerCountEl = document.getElementById('headerTestiCount');
+
+      headerCountEl.textContent = testimonials.length;
+
+      if (testimonials.length === 0) {
+        summaryEl.textContent = 'Belum ada testimoni';
+        listEl.innerHTML = '<div class="empty" style="grid-column:1/-1;">Belum ada testimoni.<br><small>Jadilah yang pertama mengetik testimoni di formulir samping.</small></div>';
+        return;
+      }
+
+      const avg = (testimonials.reduce((s, t) => s + (Number(t.rating) || 5), 0) / testimonials.length).toFixed(1);
+      summaryEl.textContent = `⭐ ${avg} (${testimonials.length} testimoni)`;
+
+      listEl.innerHTML = testimonials.map(t => {
+        const stars = '★'.repeat(t.rating || 5) + '☆'.repeat(Math.max(0, 5 - (t.rating || 5)));
+        const initial = escapeHtml((t.name || '?').trim().charAt(0).toUpperCase());
+        const metaParts = [t.city ? escapeHtml(t.city) : '', fmtTestiDate(t.createdAt)].filter(Boolean);
+        return `
+          <article class="testi-card">
+            <div class="testi-card-top">
+              <div class="testi-author">
+                <div class="testi-avatar">${initial}</div>
+                <div style="min-width:0;">
+                  <div class="testi-name">${escapeHtml(t.name)}</div>
+                  <div class="testi-meta">${metaParts.join(' • ')}</div>
+                </div>
+              </div>
+              <div class="testi-stars" aria-label="Rating ${t.rating} dari 5">${stars}</div>
+            </div>
+            ${t.book ? `<span class="testi-book-tag">📖 ${escapeHtml(t.book)}</span>` : ''}
+            <p class="testi-msg">${escapeHtml(t.message)}</p>
+            <div class="testi-card-foot">
+              <button type="button" class="testi-del-btn" onclick="deleteTestimonial('${escapeHtml(t.id)}')">Hapus</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
     buildCategories();
     render();
     renderCart();
+    renderTestimonials();
   </script>
 </body>
 </html>
