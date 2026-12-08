@@ -918,6 +918,11 @@
             </div>
           </div>
           <div class="form-group">
+            <label for="testiEmail">Alamat Gmail *</label>
+            <input id="testiEmail" class="form-control" type="email" maxlength="100" placeholder="Contoh: ahmad.fauzi@gmail.com" required />
+            <div class="char-counter" style="text-align:left;">Disensor sebagian saat ditampilkan (mis. ah***zi@gmail.com)</div>
+          </div>
+          <div class="form-group">
             <label for="testiBook">Kitab yang Dibeli/Dibaca (opsional)</label>
             <input id="testiBook" class="form-control" type="text" maxlength="100" placeholder="Contoh: Syarh Tsalatsatil Ushul" />
           </div>
@@ -1351,20 +1356,44 @@
       }
     }
 
+    function isValidGmail(email) {
+      return /^[^\s@]+@gmail\.com$/i.test(String(email || '').trim());
+    }
+
+    function maskGmail(email) {
+      const clean = String(email || '').trim();
+      const atIdx = clean.indexOf('@');
+      if (atIdx <= 0) return '';
+      const local = clean.slice(0, atIdx);
+      const domain = clean.slice(atIdx);
+      if (local.includes('***')) return clean;
+      if (local.length <= 2) return local[0] + '***' + domain;
+      if (local.length <= 4) return local[0] + '***' + local[local.length - 1] + domain;
+      return local.slice(0, 2) + '***' + local.slice(-2) + domain;
+    }
+
     function submitTestimonial(e) {
       e.preventDefault();
       const nameEl = document.getElementById('testiName');
       const cityEl = document.getElementById('testiCity');
+      const emailEl = document.getElementById('testiEmail');
       const bookEl = document.getElementById('testiBook');
       const msgEl = document.getElementById('testiMessage');
 
       const name = nameEl.value.trim();
       const city = cityEl.value.trim();
+      const email = emailEl.value.trim().toLowerCase();
       const book = bookEl.value.trim();
       const message = msgEl.value.trim();
 
-      if (!name || !message) {
-        showTestiFeedback('Nama dan isi testimoni wajib diisi.', 'error');
+      if (!name || !email || !message) {
+        showTestiFeedback('Nama, alamat Gmail, dan isi testimoni wajib diisi.', 'error');
+        return;
+      }
+
+      if (!isValidGmail(email)) {
+        showTestiFeedback('Mohon gunakan alamat Gmail yang valid (berakhiran @gmail.com).', 'error');
+        emailEl.focus();
         return;
       }
 
@@ -1372,6 +1401,7 @@
         id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
         name,
         city,
+        email: maskGmail(email),
         book,
         rating: testiRating,
         message,
@@ -1384,6 +1414,7 @@
 
       nameEl.value = '';
       cityEl.value = '';
+      emailEl.value = '';
       bookEl.value = '';
       msgEl.value = '';
       setTestiRating(5);
@@ -1428,7 +1459,8 @@
       listEl.innerHTML = testimonials.map(t => {
         const stars = '★'.repeat(t.rating || 5) + '☆'.repeat(Math.max(0, 5 - (t.rating || 5)));
         const initial = escapeHtml((t.name || '?').trim().charAt(0).toUpperCase());
-        const metaParts = [t.city ? escapeHtml(t.city) : '', fmtTestiDate(t.createdAt)].filter(Boolean);
+        const maskedEmail = t.email ? maskGmail(t.email) : '';
+        const metaParts = [maskedEmail ? escapeHtml(maskedEmail) : '', t.city ? escapeHtml(t.city) : '', fmtTestiDate(t.createdAt)].filter(Boolean);
         return `
           <article class="testi-card">
             <div class="testi-card-top">
